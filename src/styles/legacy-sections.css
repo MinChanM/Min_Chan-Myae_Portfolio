@@ -1,0 +1,73 @@
+/* TEMPORARY styles for the starter's placeholder sections (About → Contact).
+   Re-skinned to the new tokens/typography; Milestone 3 replaces them with the real sections. */
+
+.section { position: relative; padding: clamp(80px, 9vw, 140px) var(--gutter); overflow: hidden; }
+.eyebrow { margin: 0; font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2-text); }
+
+.intro h2, .section-heading h2, .statement h2, .lab h2, .contact h2 {
+  margin: var(--space-6) 0;
+  font-size: var(--fs-section);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.intro h2 span, .statement h2 span, .contact h2 span { color: var(--ink-2); }
+.section-heading h2 span, .lab h2 span { color: var(--ink-2); }
+
+.intro { padding-top: clamp(100px, 12vw, 180px); }
+.intro-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 8vw; align-items: end; }
+.intro-body { max-width: 440px; color: var(--ink-2-text); }
+.text-link { display: inline-flex; align-items: center; gap: var(--space-3); margin-top: var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--ink-2); font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.1em; }
+.text-link:hover { border-color: var(--accent); }
+.profile-placeholder { margin-top: var(--space-8); min-height: 230px; display: grid; place-items: center; background: var(--bg-2); color: var(--ink-2-text); font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.1em; }
+
+.work, .lab { background: var(--bg-2); }
+.section-heading { display: grid; grid-template-columns: 1fr auto; align-items: end; margin-bottom: var(--space-7); }
+.section-heading .eyebrow { grid-column: 1 / -1; }
+.section-heading h2 { margin: var(--space-5) 0 0; }
+.section-heading > p:last-child { margin: 0 0 var(--space-2); font-size: 14px; color: var(--ink-2-text); }
+
+.project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+.project-card { min-width: 0; }
+.project-visual { position: relative; height: 330px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #E1E2DC; }
+.visual-02 { background: #E7E8E3; }
+.visual-03 { background: #E0E2E1; }
+.project-visual > span { position: absolute; top: var(--space-4); left: var(--space-4); font-size: var(--fs-label); font-weight: 600; color: var(--ink-2-text); }
+.visual-mark { font-size: clamp(22px, 3vw, 40px); font-weight: 600; letter-spacing: -0.03em; color: #A1A49C; transition: color .5s ease; }
+.project-card:hover .visual-mark { color: var(--ink); }
+.project-meta { display: flex; justify-content: space-between; align-items: flex-start; padding: var(--space-4) 0; }
+.project-meta h3 { margin: 0 0 var(--space-1); font-size: 16px; font-weight: 600; }
+.project-meta p { margin: 0; font-size: 14px; color: var(--ink-2-text); }
+
+.statement { padding-top: clamp(100px, 14vw, 220px); padding-bottom: clamp(100px, 14vw, 220px); }
+.statement h2 { font-size: clamp(44px, 7vw, 100px); }
+.statement-copy { max-width: 460px; color: var(--ink-2-text); }
+
+.lab-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 10vw; }
+.lab-grid h2 { margin-bottom: 0; }
+.lab-grid p { max-width: 380px; color: var(--ink-2-text); }
+.lab-panel { height: 260px; margin-top: var(--space-8); padding: var(--space-5); display: flex; flex-direction: column; justify-content: space-between; background: #E2E3DD; }
+.lab-panel span { font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.1em; color: var(--ink-2-text); }
+.lab-panel strong { font-size: clamp(20px, 3.5vw, 44px); font-weight: 600; letter-spacing: -0.03em; }
+
+.contact { display: flex; flex-direction: column; align-items: flex-start; min-height: 650px; padding-bottom: var(--space-6); background: var(--ink); color: var(--bg); }
+.contact .eyebrow { color: #A5A7A0; }
+.contact h2 { margin: var(--space-8) 0; font-size: clamp(54px, 9vw, 128px); }
+.contact h2 span { color: #A5A7A0; }
+.contact-link { display: flex; align-items: center; gap: var(--space-5); padding-bottom: var(--space-3); border-bottom: 1px solid #777; font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.1em; }
+.footer-bottom { width: 100%; margin-top: auto; padding-top: var(--space-5); display: flex; justify-content: space-between; border-top: 1px solid #41433F; color: #A5A7A0; font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.08em; }
+
+.reveal { will-change: transform, opacity; }
+
+@media (max-width: 800px) {
+  .intro-grid, .lab-grid { grid-template-columns: 1fr; gap: var(--space-4); }
+  .section-heading { display: block; }
+  .section-heading > p:last-child { margin-top: var(--space-3); }
+  .project-grid { grid-template-columns: 1fr; gap: var(--space-6); }
+  .project-visual { height: 270px; }
+  .profile-placeholder { min-height: 170px; margin-top: var(--space-7); }
+  .lab-panel { height: 200px; margin-top: var(--space-6); }
+  .contact { min-height: 600px; }
+  .footer-bottom { flex-wrap: wrap; gap: var(--space-3); }
+  .footer-bottom span:nth-child(2) { display: none; }
+}

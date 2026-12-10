@@ -1,0 +1,38 @@
+/* Design tokens — colours, type scale, spacing. Everything else reads from here. */
+:root {
+  /* colour */
+  --bg: #F5F5F2;
+  --bg-2: #EBEBE7;
+  --ink: #171717;
+  --ink-2: #777777;      /* secondary text: large text and decoration */
+  --ink-2-text: #666666; /* secondary text at small sizes (meets 4.5:1 on --bg; #777 is ~4.1:1) */
+  --line: #DEDEDA;
+  --accent: #3E7377;     /* subtle dark cyan — focus rings, hover, small counts only */
+  --white: #FFFFFF;
+
+  /* type */
+  --font: "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-hero: clamp(30px, 3.6vw, 48px);
+  --fs-section: clamp(24px, 2.6vw, 36px);
+  --fs-body: clamp(15px, 1vw, 16px);
+  --fs-nav: 13px;
+  --fs-label: 12px;
+  --fs-h3: clamp(17px, 1.3vw, 20px);
+  --fs-lead: clamp(15px, 1.1vw, 17px);
+
+  /* spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* layout */
+  --gutter: clamp(20px, 4vw, 56px);
+  --header-h: 64px;
+}

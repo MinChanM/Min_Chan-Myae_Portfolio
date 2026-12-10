@@ -1,0 +1,1 @@
+Place your optimized hero-object.glb file in this folder. Rename it exactly: hero-object.glb

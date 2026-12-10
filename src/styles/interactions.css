@@ -1,0 +1,120 @@
+/* INTERACTIONS — progress line, active nav, button states, cursor ring, case-study cards + modal.
+   Hover-only effects live inside (hover: hover) so touch devices never get "stuck" hover states. */
+
+/* Scroll progress */
+.progress { position: fixed; inset: 0 0 auto 0; z-index: 30; height: 2px; pointer-events: none; }
+.progress__bar { height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; will-change: transform; }
+
+/* Navigation: animated underline + active-section indicator */
+.site-header__nav a { position: relative; text-decoration: none; }
+.site-header__nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: var(--ink);
+  transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+.site-header__nav a.is-active { color: var(--ink); }
+.site-header__nav a.is-active::after { transform: scaleX(1); transform-origin: left; background: var(--accent); }
+@media (hover: hover) { .site-header__nav a:hover { text-decoration: none; } .site-header__nav a:hover::after { transform: scaleX(1); transform-origin: left; } }
+.site-header__brand { transition: opacity .2s ease; }
+@media (hover: hover) { .site-header__brand:hover { opacity: .65; } }
+
+/* Buttons: fill slides in from the left, arrow nudges */
+.button { position: relative; overflow: hidden; isolation: isolate; transition: color .3s ease, border-color .3s ease; }
+.button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); transform: translateX(-101%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+.button:hover { background: transparent; color: var(--bg); }
+.button:hover::before { transform: none; }
+.button--solid { background: var(--ink); }
+.button--solid::before { background: var(--accent); }
+.button--solid:hover { background: var(--ink); border-color: var(--accent); }
+.button svg, .contact-link svg, .pcard__cta svg { transition: transform .3s ease; }
+.button:active { transform: translateY(1px); }
+@media (hover: hover) { .button:hover svg, .contact-link:hover svg { transform: translate(2px, 2px); } .contact-link:hover svg { transform: translate(3px, -3px); } }
+@media (hover: none) { .button:hover { background: transparent; color: var(--ink); } .button--solid:hover { background: var(--ink); color: var(--bg); } .button::before { display: none; } }
+
+/* Cursor ring (desktop mouse only; JS never shows it on touch) */
+.cursor {
+  position: fixed; left: 0; top: 0; z-index: 300; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; pointer-events: none; opacity: 0;
+  border: 1px solid var(--ink); box-shadow: 0 0 0 1px rgba(255, 255, 255, .35);
+  transition: width .25s ease, height .25s ease, opacity .25s ease, background-color .25s ease, border-color .25s ease;
+}
+.cursor.is-on { opacity: 1; }
+.cursor[data-state="link"] { width: 44px; height: 44px; background: rgba(23, 23, 23, .06); }
+.cursor[data-state="label"] { width: 84px; height: 84px; background: var(--ink); border-color: var(--ink); }
+.cursor span { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bg); opacity: 0; transition: opacity .2s ease; }
+.cursor[data-state="label"] span { opacity: 1; }
+@media (hover: none), (pointer: coarse) { .cursor { display: none; } }
+
+/* Featured case-study cards */
+.cases { margin-bottom: var(--space-9); }
+.cases__title { margin: 0 0 var(--space-5); font-size: var(--fs-h3); letter-spacing: -0.01em; }
+.cases__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+.cases__grid > li { min-width: 0; perspective: 900px; }
+
+.pcard {
+  --rx: 0deg; --ry: 0deg;
+  display: block; width: 100%; padding: 0; border: 1px solid var(--line); background: var(--bg); text-align: left; color: inherit; cursor: pointer;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d;
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, border-color .35s ease;
+}
+.pcard__media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #E1E2DC; }
+.pcard__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1), filter .5s ease; }
+.pcard__ph { position: absolute; inset: 0; display: grid; place-items: center; font-size: 34px; font-weight: 600; letter-spacing: .04em; color: #A1A49C; transition: color .4s ease; }
+.pcard__body { display: grid; gap: 6px; padding: var(--space-4); }
+.pcard__body strong { font-size: 16px; letter-spacing: -0.01em; }
+.pcard__sum { font-size: 13px; color: var(--ink-2-text); }
+.pcard__cta { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--space-2); font-size: var(--fs-label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.pcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (hover: hover) {
+  .pcard__cta { opacity: 0; transform: translateY(6px); transition: opacity .3s ease, transform .3s ease; }
+  .pcard:hover, .pcard:focus-visible { border-color: var(--ink); box-shadow: 0 18px 36px -18px rgba(23, 23, 23, .35); }
+  .pcard:hover .pcard__media img, .pcard:focus-visible .pcard__media img { transform: scale(1.06); }
+  .pcard:hover .pcard__ph { color: var(--ink); }
+  .pcard:hover .pcard__cta, .pcard:focus-visible .pcard__cta { opacity: 1; transform: none; }
+  .pcard:hover .pcard__cta svg { transform: translate(2px, -2px); }
+}
+/* Touch: no hover, so "View Case Study" is always visible and a tap opens the case. */
+@media (hover: none) { .pcard:active { transform: scale(.985); } }
+
+/* Gallery reveal on hover (images) */
+@media (hover: hover) { .gallery button { position: relative; } .gallery button::after { content: ""; position: absolute; inset: 0; background: rgba(23, 23, 23, 0); transition: background .35s ease; } .gallery button:hover::after { background: rgba(23, 23, 23, .08); } }
+
+/* Case study modal */
+.case { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: clamp(0px, 3vw, 32px); background: rgba(15, 15, 15, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: case-fade .3s ease both; }
+.case__panel { position: relative; width: min(1040px, 100%); max-height: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); padding: clamp(24px, 4vw, 48px); animation: case-rise .45s cubic-bezier(.2, .7, .2, 1) both; }
+.case__close { position: sticky; top: 0; float: right; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -8px 0 0; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--ink); cursor: pointer; transition: background .25s ease, color .25s ease; }
+.case__close:hover { background: var(--ink); color: var(--bg); }
+.case__head h2 { margin: var(--space-2) 0 var(--space-4); font-size: var(--fs-section); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; max-width: 24ch; }
+.case__overview { max-width: 62ch; margin: 0 0 var(--space-6); color: var(--ink-2-text); font-size: var(--fs-lead); }
+.case__gallery { list-style: none; margin: 0 0 var(--space-7); padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+.case__gallery li.is-cover { grid-column: 1 / -1; }
+.case__gallery button { display: block; width: 100%; padding: 0; border: 0; background: var(--line); cursor: zoom-in; overflow: hidden; }
+.case__gallery img { width: 100%; height: auto; max-height: 70vh; object-fit: cover; transition: transform .6s ease; }
+.case__gallery li:not(.is-cover) img { aspect-ratio: 4 / 3; }
+@media (hover: hover) { .case__gallery button:hover img { transform: scale(1.03); } }
+.case__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6) var(--space-7); }
+.case__sec { padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.case__sec h3 { margin: 0 0 var(--space-3); }
+.case__sec p { margin: 0; font-size: 15px; color: var(--ink-2-text); }
+.case__list { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink-2-text); }
+.case__list li { margin-bottom: 6px; }
+.case__sec--empty { opacity: .55; border-top-style: dashed; }
+.case__sec--empty p { font-size: 12px; }
+
+@keyframes case-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes case-rise { from { opacity: 0; transform: translateY(24px) scale(.985); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1100px) { .cases__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .cases__grid { grid-template-columns: 1fr; }
+  .case { padding: 0; place-items: stretch; }
+  .case__panel { padding: 20px; }
+  .case__gallery { grid-template-columns: 1fr 1fr; }
+  .case__grid { grid-template-columns: 1fr; }
+}
+
+/* Sound toggle (header) */
+.site-header__tools { display: flex; align-items: center; gap: var(--space-2); }
+.sound-toggle { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); background: transparent; color: var(--ink-2-text); cursor: pointer; transition: color .25s ease, border-color .25s ease, background-color .25s ease; }
+.sound-toggle[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+@media (hover: hover) { .sound-toggle:hover { color: var(--ink); border-color: var(--ink); } }

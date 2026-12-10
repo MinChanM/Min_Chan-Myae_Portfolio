@@ -1,0 +1,56 @@
+/* HERO — centred statue (fixed canvas behind), text around it.
+   Hierarchy: name (h1) → identity label → headline → description → five small facts. */
+.hero { position: relative; isolation: isolate; min-height: max(100svh, 720px); display: flex; overflow: clip; }
+
+.hero__inner {
+  position: relative; z-index: 2; flex: 1;
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 30vw) 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: "top top top" "tag stage aside" "facts facts facts";
+  column-gap: var(--space-5);
+  padding: calc(var(--header-h) + clamp(16px, 3.5vh, 40px)) var(--gutter) clamp(20px, 3.5vh, 36px);
+  pointer-events: none;
+}
+.hero__inner a { pointer-events: auto; }
+
+.hero__top { grid-area: top; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; }
+.hero__title { margin: 0; font-size: var(--fs-hero); font-weight: 700; line-height: 1.05; letter-spacing: 0.04em; }
+.hero__label { letter-spacing: 0.22em; }
+
+.hero__stage { grid-area: stage; min-height: 300px; }
+
+.hero__headline {
+  grid-area: tag; align-self: end; margin: 0;
+  font-size: clamp(22px, 2.3vw, 34px); font-weight: 600; line-height: 1.18; letter-spacing: -0.02em;
+}
+.hero__aside { grid-area: aside; align-self: end; justify-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); max-width: 340px; }
+.hero__description { margin: 0; font-size: 15px; color: var(--ink-2-text); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+.hero__facts {
+  grid-area: facts; list-style: none; margin: clamp(16px, 3vh, 32px) 0 0; padding: var(--space-4) 0 0;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+.hero__facts li { display: grid; gap: 2px; }
+.hero__facts strong { font-size: 13px; font-weight: 700; }
+.hero__facts span { font-size: 12px; line-height: 1.4; color: var(--ink-2-text); }
+
+@keyframes hero-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.hero__top, .hero__headline, .hero__aside, .hero__facts { animation: hero-rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+.hero__headline { animation-delay: .2s; } .hero__aside { animation-delay: .3s; } .hero__facts { animation-delay: .4s; }
+
+@media (max-width: 900px) {
+  .hero { min-height: auto; }
+  .hero__inner {
+    grid-template-columns: 1fr; grid-template-rows: auto auto auto auto auto;
+    grid-template-areas: "top" "stage" "tag" "aside" "facts"; row-gap: var(--space-5);
+    padding-bottom: max(var(--space-5), env(safe-area-inset-bottom));
+  }
+  .hero__stage { min-height: 42svh; }
+  .hero__headline { align-self: auto; text-align: center; font-size: clamp(22px, 6vw, 28px); }
+  .hero__aside { justify-self: center; align-items: center; text-align: center; max-width: 440px; }
+  .hero__facts { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) { .hero__label { letter-spacing: 0.14em; } }
