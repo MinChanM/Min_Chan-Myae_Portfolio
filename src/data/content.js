@@ -18,7 +18,7 @@ export const PROFILE = {
 
 // Small facts under the hero. Keep it to five.
 export const HERO_FACTS = [
-  ["5+ years", "Design experience bacjground"],
+  ["5+ years", "Design experience background"],
   ["IT student", "Siam International University"],
   ["Design & Branding", "Visual identity, creative direction"],
   ["Digital & Technology", "Interfaces, web, programming basics"],
